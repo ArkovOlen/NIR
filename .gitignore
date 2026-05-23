@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# крупные временные файлы датасета
+data/smoke*.csv
+data/test*.csv
+
+# веса моделей в репозитории храним отдельно через git-lfs (если включён)
+# *.pt
+# *.pkl
+# *.onnx
+
+# DOT-промежуточный файл от graphviz
+results/plots/*.dot
+
+.DS_Store

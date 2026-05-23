@@ -1,0 +1,90 @@
+Loaded 571 samples, 531 non-timeout for regression
+Train: (424, 20)  Test: (107, 20)
+
+── Linear Regression ──
+{'MAE_log10': 0.26089584827423096, 'RMSE_log10': 0.38921705186642647, 'R2_log10': 0.7041091918945312, 'MAPE_sec_%': 65.9942626953125, 'within_2x_%': 72.89719626168224, 'within_10x_%': 97.19626168224299}
+
+── Random Forest ──
+{'MAE_log10': 0.13447875971031747, 'RMSE_log10': 0.28112021863598835, 'R2_log10': 0.845641036294769, 'MAPE_sec_%': 42.26753163335912, 'within_2x_%': 88.78504672897196, 'within_10x_%': 97.19626168224299}
+
+── XGBoost ──
+{'MAE_log10': 0.14286133646965027, 'RMSE_log10': 0.2767425925970121, 'R2_log10': 0.8504109978675842, 'MAPE_sec_%': 39.09598159790039, 'within_2x_%': 88.78504672897196, 'within_10x_%': 98.13084112149532}
+
+── MLP (PyTorch) ──
+{'MAE_log10': 0.1561334729194641, 'RMSE_log10': 0.2715490524860555, 'R2_log10': 0.8559728860855103, 'MAPE_sec_%': 42.80901336669922, 'within_2x_%': 87.85046728971963, 'within_10x_%': 98.13084112149532}
+/home/claude/groebner_time_predictor/src/nn_model.py:63: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W0520 12:35:57.417000 8338 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 17 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W0520 12:35:58.251000 8338 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W0520 12:35:58.252000 8338 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W0520 12:35:58.252000 8338 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+[torch.onnx] Obtain model graph for `GroebnerMLP([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `GroebnerMLP([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+/usr/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 17).
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+
+Saved models to models/ (including mlp.onnx for Netron)
+
+Metrics:
+                  train_time_sec  MAE_log10  RMSE_log10  R2_log10  MAPE_sec_%  within_2x_%  within_10x_%
+LinearRegression          0.0022     0.2609      0.3892    0.7041     65.9943      72.8972       97.1963
+RandomForest              0.5247     0.1345      0.2811    0.8456     42.2675      88.7850       97.1963
+XGBoost                   0.0523     0.1429      0.2767    0.8504     39.0960      88.7850       98.1308
+MLP                       4.8854     0.1561      0.2715    0.8560     42.8090      87.8505       98.1308
+
+Metrics by n_vars:
+ n_vars  n_samples            model  MAE_sec  MAPE_%
+      2         38 LinearRegression  0.00106    37.2
+      2         38     RandomForest  0.00031    10.7
+      2         38          XGBoost  0.00036    13.5
+      2         38              MLP  0.00043    16.2
+      3         47 LinearRegression  0.09517    73.1
+      3         47     RandomForest  0.08310    22.8
+      3         47          XGBoost  0.08777    28.6
+      3         47              MLP  0.09060    39.1
+      4         21 LinearRegression  0.12820   103.5
+      4         21     RandomForest  0.10988   143.1
+      4         21          XGBoost  0.10009   108.8
+      4         21              MLP  0.12872    96.0
+
+Saved plots to results/plots/
+
+torchinfo summary:
+============================================================================================================================================
+Layer (type:depth-idx)                   Input Shape               Output Shape              Param #                   Trainable
+============================================================================================================================================
+GroebnerMLP                              [1, 20]                   [1]                       --                        True
+├─Sequential: 1-1                        [1, 20]                   [1, 1]                    --                        True
+│    └─Linear: 2-1                       [1, 20]                   [1, 128]                  2,688                     True
+│    └─BatchNorm1d: 2-2                  [1, 128]                  [1, 128]                  256                       True
+│    └─ReLU: 2-3                         [1, 128]                  [1, 128]                  --                        --
+│    └─Dropout: 2-4                      [1, 128]                  [1, 128]                  --                        --
+│    └─Linear: 2-5                       [1, 128]                  [1, 64]                   8,256                     True
+│    └─BatchNorm1d: 2-6                  [1, 64]                   [1, 64]                   128                       True
+│    └─ReLU: 2-7                         [1, 64]                   [1, 64]                   --                        --
+│    └─Dropout: 2-8                      [1, 64]                   [1, 64]                   --                        --
+│    └─Linear: 2-9                       [1, 64]                   [1, 32]                   2,080                     True
+│    └─BatchNorm1d: 2-10                 [1, 32]                   [1, 32]                   64                        True
+│    └─ReLU: 2-11                        [1, 32]                   [1, 32]                   --                        --
+│    └─Dropout: 2-12                     [1, 32]                   [1, 32]                   --                        --
+│    └─Linear: 2-13                      [1, 32]                   [1, 1]                    33                        True
+============================================================================================================================================
+Total params: 13,505
+Trainable params: 13,505
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 0.01
+============================================================================================================================================
+Input size (MB): 0.00
+Forward/backward pass size (MB): 0.00
+Params size (MB): 0.05
+Estimated Total Size (MB): 0.06
+============================================================================================================================================
+
+ALL DONE.
